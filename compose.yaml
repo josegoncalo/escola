@@ -1,0 +1,41 @@
+services:
+  # Container da aplicação Java/Spring Boot
+  escola:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: escola-api
+    working_dir: /workspace
+    volumes:
+      # Compartilha o projeto com o container
+      - .:/workspace
+      # Repositório local do Maven
+      - maven_repository:/root/.m2
+    ports:
+      - "8080:8080"
+    command: sleep infinity
+    depends_on:
+      postgres-escola:
+        condition: service_healthy
+  # Container do banco de dados PostgreSQL
+  postgres-escola:
+    image: postgres:16
+    container_name: postgres-escola
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: escola
+      POSTGRES_USER: escola
+      POSTGRES_PASSWORD: "123456"
+    ports:
+      - "5450:5432"
+    volumes:
+      # Persistência dos dados do PostgreSQL
+      - escola_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U escola -d escola"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  escola_postgres_data:
+  maven_repository:

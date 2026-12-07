@@ -1,0 +1,27 @@
+{
+    "name": "Escola - Java 21 - Spring Boot",
+
+    "dockerComposeFile": "../compose.yaml",
+
+    "service": "escola",
+
+    "workspaceFolder": "/workspace",
+
+    "shutdownAction": "stopCompose",
+
+    "forwardPorts": [
+        8080,
+        5450
+    ],
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "redhat.java",
+                "vscjava.vscode-java-debug",
+                "vscjava.vscode-java-test",
+                "vscjava.vscode-maven"
+            ]
+        }
+    }
+}
